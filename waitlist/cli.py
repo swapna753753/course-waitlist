@@ -14,12 +14,14 @@ Commands (one per line, from stdin or interactive):
 from __future__ import annotations
 
 import argparse
+import io
 import sys
+from typing import Iterable
 
 from .enrollment import CourseOffering, LearnerRegistry
 
 
-def main(argv: list[str] | None = None) -> int:
+def main(argv: list[str] | None = None, stdin: Iterable[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Course waitlist prototype")
     parser.add_argument("--course", default="CS201")
     parser.add_argument("--capacity", type=int, default=2)
@@ -34,8 +36,13 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     print(f"{course.course_id}: capacity={course.capacity} prerequisites={sorted(course.prerequisites)}")
-    for line in sys.stdin:
-        parts = line.lstrip("﻿").split()  # PowerShell pipes may prepend a BOM
+    # Read raw bytes as UTF-8 and drop a leading byte-order mark: Windows PowerShell
+    # pipes add one, and the console's default code page would otherwise mangle it.
+    stream = stdin if stdin is not None else io.TextIOWrapper(
+        sys.stdin.buffer, encoding="utf-8-sig", errors="replace"
+    )
+    for line in stream:
+        parts = line.lstrip("﻿").split()
         if not parts:
             continue
         cmd, rest = parts[0].lower(), parts[1:]

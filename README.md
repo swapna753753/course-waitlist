@@ -22,7 +22,8 @@ No starter project was supplied, so this uses the brief's fallback: an in-memory
 ```
 waitlist/enrollment.py   CourseOffering, LearnerRegistry, Result, Status
 waitlist/cli.py          minimal command-line driver
-tests/test_enrollment.py 26 tests
+tests/test_enrollment.py 26 service tests
+tests/test_cli.py        2 end-to-end CLI tests
 examples/demo.txt        sample CLI session
 ```
 
@@ -41,7 +42,9 @@ python -m pytest -v
 ```
 Output:
 ```
-collected 26 items
+collected 28 items
+tests/test_cli.py::test_cli_demo_runs_end_to_end PASSED
+tests/test_cli.py::test_cli_accepts_input_with_byte_order_mark PASSED
 tests/test_enrollment.py::test_enroll_succeeds_when_capacity_remains PASSED
 tests/test_enrollment.py::test_full_course_puts_eligible_learner_on_waitlist PASSED
 tests/test_enrollment.py::test_duplicate_enroll_of_enrolled_learner_is_rejected PASSED
@@ -50,7 +53,7 @@ tests/test_enrollment.py::test_learner_who_became_ineligible_is_skipped_and_remo
 tests/test_enrollment.py::test_repeated_drop_does_not_promote_twice PASSED
 tests/test_enrollment.py::test_concurrent_enrollments_never_exceed_capacity PASSED
 ...
-============================= 26 passed in 0.14s ==============================
+============================= 28 passed in 0.44s ==============================
 ```
 
 ### Test coverage by acceptance criterion

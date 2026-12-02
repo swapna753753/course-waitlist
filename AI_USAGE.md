@@ -38,12 +38,13 @@ These are options proposed or weighed during development, with the final decisio
 
 | Issue | How it was found | Fix |
 |---|---|---|
-| The first CLI command was "unrecognised" when input was piped from PowerShell | Running the demo: `Get-Content examples\demo.txt \| python -m waitlist.cli ...` | Strip the leading UTF-8 byte-order mark (`﻿`) in `cli.py`. Re-ran the demo; the output is shown in the README. |
+| The first CLI command was "unrecognised" when input was piped from PowerShell | Running the demo: `Get-Content examples\demo.txt \| python -m waitlist.cli ...` | Strip the leading UTF-8 byte-order mark (BOM) in `cli.py`. Re-ran the demo; the output is shown in the README. |
+| The BOM fix only worked on a machine with UTF-8 console settings. On a default Windows setup, the BOM arrived as three garbled characters and the first CLI command was still ignored. | Final pre-submission check: fresh clone from GitHub, demo run with default encoding settings | `cli.py` now decodes stdin as UTF-8 with BOM removal (`utf-8-sig`). Added `tests/test_cli.py`, which runs the CLI as a separate process with and without a BOM. That test fails on the previous version and passes on the fix. |
 | The first demo script never reached the waitlist path, because the ineligible learner was rejected before the course filled | Reading the demo output | Rewrote `examples/demo.txt` so it fills the course, then waitlists, rejects a duplicate and promotes. |
 
 ## 4. Verification evidence
 
-**Test suite** (`python -m pytest -v`): **26 passed.** The tests cover available capacity, full capacity, duplicate
+**Test suite** (`python -m pytest -v`): **28 passed** (26 service tests and 2 CLI tests). The service tests cover available capacity, full capacity, duplicate
 enroll (enrolled and waitlisted), FIFO promotion over multiple drops, prerequisite failure, the skip policy,
 invalid IDs, unknown learners, repeated drops, invalid capacity, and two concurrency tests: 400
 simultaneous enroll requests (200 learners, each submitting twice), and 40 simultaneous drops (each submitted twice).
