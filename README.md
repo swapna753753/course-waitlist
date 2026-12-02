@@ -1,5 +1,7 @@
 # Course Enrollment & FIFO Waitlist
 
+[![tests](https://github.com/swapna753753/course-waitlist/actions/workflows/tests.yml/badge.svg)](https://github.com/swapna753753/course-waitlist/actions/workflows/tests.yml)
+
 A small, well-tested service for **one course offering** that handles enroll, drop, and first-in-first-out
 waitlist promotion with a prerequisite check. Built as an AI-assisted engineering exercise.
 
@@ -27,19 +29,25 @@ tests/test_cli.py        2 end-to-end CLI tests
 examples/demo.txt        sample CLI session
 ```
 
-## Setup
-Requires Python 3.10 or newer.
+## Setup and run the tests
+Requires Python 3.10 or newer. The only dependency is pytest.
+
+**macOS / Linux**
 ```bash
-python -m venv .venv
-# Windows:      .venv\Scripts\activate
-# macOS/Linux:  source .venv/bin/activate
-pip install -r requirements-dev.txt
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-dev.txt
+.venv/bin/python -m pytest -v
 ```
 
-## Run the tests
-```bash
-python -m pytest -v
+**Windows (PowerShell or Command Prompt)**
+```powershell
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements-dev.txt
+.venv\Scripts\python -m pytest -v
 ```
+These commands call the virtual environment's Python directly, so no activation step is needed (PowerShell's execution policy often blocks `Activate.ps1`).
+
+GitHub Actions runs the same suite and the CLI demo on Linux, Windows and macOS with Python 3.10–3.13 on every push (see the badge above).
 Output:
 ```
 collected 28 items
@@ -65,13 +73,16 @@ tests/test_enrollment.py::test_concurrent_enrollments_never_exceed_capacity PASS
 | AC4 prerequisite, skip policy | `test_ineligible_learner_is_rejected_and_not_waitlisted`, `test_learner_who_became_ineligible_is_skipped_and_removed`, `test_all_waitlisted_ineligible_leaves_seat_open` |
 | AC5 invalid, repeated | `test_invalid_learner_id_*`, `test_unknown_learner_is_rejected`, `test_drop_of_never_enrolled_*`, `test_repeated_drop_*`, `test_invalid_capacity_*` |
 | AC6 concurrency | `test_concurrent_enrollments_never_exceed_capacity`, `test_concurrent_drops_promote_each_waiting_learner_once` |
+| CLI end-to-end | `test_cli_demo_runs_end_to_end`, `test_cli_accepts_input_with_byte_order_mark` |
 
 ## Demo (CLI)
 ```bash
 # macOS/Linux
-python -m waitlist.cli --capacity 2 --prereq CS101 < examples/demo.txt
+.venv/bin/python -m waitlist.cli --capacity 2 --prereq CS101 < examples/demo.txt
 # Windows PowerShell
-Get-Content examples\demo.txt | python -m waitlist.cli --capacity 2 --prereq CS101
+Get-Content examples\demo.txt | .venv\Scripts\python -m waitlist.cli --capacity 2 --prereq CS101
+# Windows Command Prompt
+.venv\Scripts\python -m waitlist.cli --capacity 2 --prereq CS101 < examples\demo.txt
 ```
 ```
 ENROLLED: Enrolled.
