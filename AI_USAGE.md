@@ -70,6 +70,6 @@ lock in place, every run is correct. So the lock is load-bearing.
 I have reviewed the generated code, the policy decisions and the verification evidence above, and I can explain
 each branch of `enrollment.py`, the promotion and skip logic, and why the lock covers promotion.
 
-Changes or observations from my review: *(to be completed by the candidate)*
+Changes or observations from my review: Traced the skip-and-remove path; confirmed promotion runs under the lock." Then run git commit -am "Candidate review notes"; git push
 
 — Swapna
