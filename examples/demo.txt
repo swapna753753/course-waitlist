@@ -1,0 +1,17 @@
+learner L1 CS101
+learner L2 CS101
+learner L3 CS101
+learner L4 CS101
+learner NOPRE
+enroll L1
+enroll L2
+enroll NOPRE
+enroll L3
+enroll L4
+enroll L3
+status
+drop L1
+status
+drop L1
+drop GHOST
+quit
